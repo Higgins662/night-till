@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Fraunces", ui-serif, Georgia, "Times New Roman", serif;
+  --font-sans: "Outfit", ui-sans-serif, system-ui, sans-serif;
+
+  --color-night: #1a120e;
+  --color-night-2: #2a1c16;
+  --color-ink: #1a120e;
+  --color-paper: #f6e7c1;
+  --color-paper-2: #ead7a4;
+  --color-amber: #f0a202;
+  --color-cherry: #d64045;
+  --color-stone: #a89880;
+  --radius-card: 1.25rem;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background: var(--color-night);
+    color: var(--color-paper);
+    font-family: var(--font-sans);
+  }
+
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+
+  button:focus-visible,
+  a:focus-visible,
+  input:focus-visible,
+  summary:focus-visible {
+    outline: 2px solid var(--color-amber);
+    outline-offset: 3px;
+  }
+
+  ::selection {
+    background: var(--color-amber);
+    color: var(--color-ink);
+  }
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.ticket {
+  background-color: var(--color-paper);
+  background-image:
+    radial-gradient(circle at left, var(--color-night) 7px, transparent 8px),
+    radial-gradient(circle at right, var(--color-night) 7px, transparent 8px);
+  background-size:
+    16px 22px,
+    16px 22px;
+  background-position:
+    left center,
+    right center;
+  background-repeat: repeat-y, repeat-y;
+  color: var(--color-ink);
+}
+
+.neon-open {
+  color: var(--color-amber);
+  text-shadow:
+    0 0 12px color-mix(in oklab, var(--color-amber) 80%, transparent),
+    0 0 32px color-mix(in oklab, var(--color-cherry) 35%, transparent);
+  letter-spacing: 0.28em;
+}
+
+.scene-in {
+  animation: scene-in 220ms ease;
+}
+
+@keyframes scene-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scene-in {
+    animation: none;
+  }
+
+  .neon-open {
+    text-shadow: none;
+  }
+}
