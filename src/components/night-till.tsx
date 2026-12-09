@@ -25,8 +25,11 @@ import {
   type Rarity,
 } from "@/lib/story/fate";
 import { COSTS, PACKS, useSave, type FrameId, type PackId } from "@/lib/game/save";
+import { GROK_PROVIDERS, authEnabled, signIn } from "@/lib/auth/client";
+import { UserButton } from "@/lib/auth/gates";
+import { useCurrentUserState } from "@/lib/auth/use-current-user";
 
-type Screen = "title" | "play" | "ending" | "codex" | "shop";
+type Screen = "title" | "play" | "ending" | "codex" | "shop" | "gate";
 type FramePick = Exclude<FrameId, "plain">;
 
 type Pending =
@@ -96,6 +99,7 @@ export function NightTill() {
 
 function Game() {
   const save = useSave();
+  const { user, isPending } = useCurrentUserState();
   const [screen, setScreen] = useState<Screen>("title");
   const [back, setBack] = useState<Screen>("title");
   const [scene, setScene] = useState(0);
@@ -119,6 +123,9 @@ function Game() {
     return { canon, legends };
   }, [found]);
 
+  const freeNightUsed = save.nights > 0;
+  const signedIn = Boolean(user) && !user?.isDevFallback;
+
   function open(next: Screen) {
     setBack(screen);
     setScreen(next);
@@ -127,6 +134,16 @@ function Game() {
   }
 
   function startNight() {
+    if (freeNightUsed && !signedIn) {
+      if (isPending) {
+        setBanner("Checking the till…");
+        return;
+      }
+      setScreen("gate");
+      setBanner(null);
+      window.scrollTo(0, 0);
+      return;
+    }
     setScene(0);
     setPicks([]);
     setCam(false);
@@ -251,6 +268,8 @@ function Game() {
           claimed={save.daily === todayKey()}
           sound={save.sound}
           notes={save.notes}
+          freeNightUsed={freeNightUsed}
+          signedIn={signedIn}
           onStart={startNight}
           onShop={() => open("shop")}
           onCodex={() => open("codex")}
@@ -263,6 +282,8 @@ function Game() {
           onSound={() => save.setSound(!save.sound)}
         />
       ) : null}
+
+      {screen === "gate" ? <LoginGate onBack={() => setScreen("title")} /> : null}
 
       {screen === "play" ? (
         <Play
@@ -378,6 +399,40 @@ function Game() {
   );
 }
 
+function LoginGate({ onBack }: { onBack: () => void }) {
+  return (
+    <main className="flex flex-1 flex-col gap-5 px-4 pb-10">
+      <section className="ticket px-6 py-6 shadow-2xl">
+        <p className="text-xs font-semibold tracking-widest text-ink/60 uppercase">After the free night</p>
+        <h1 className="mt-2 font-display text-4xl text-balance">The till wants a name.</h1>
+        <p className="mt-3 text-pretty leading-relaxed">
+          One shift is on the house. Sign in to keep the crumbs, the codex, and the next ten
+          thousand nights.
+        </p>
+      </section>
+      <div className="flex flex-col gap-3">
+        {authEnabled ? (
+          GROK_PROVIDERS.map((provider) => (
+            <button
+              key={provider.providerId}
+              type="button"
+              onClick={() => signIn(provider.providerId, { callbackURL: "/" })}
+              className="min-h-12 rounded-full bg-paper px-5 font-semibold text-ink"
+            >
+              Continue with {provider.label}
+            </button>
+          ))
+        ) : (
+          <p className="text-sm text-stone">Sign-in is still off.</p>
+        )}
+      </div>
+      <button type="button" className="min-h-11 self-start text-sm text-stone" onClick={onBack}>
+        Back to the kiosk
+      </button>
+    </main>
+  );
+}
+
 function IconButton({
   label,
   onClick,
@@ -405,6 +460,8 @@ function Title({
   claimed,
   sound,
   notes,
+  freeNightUsed,
+  signedIn,
   onStart,
   onShop,
   onCodex,
@@ -416,6 +473,8 @@ function Title({
   claimed: boolean;
   sound: boolean;
   notes: string[];
+  freeNightUsed: boolean;
+  signedIn: boolean;
   onStart: () => void;
   onShop: () => void;
   onCodex: () => void;
@@ -456,7 +515,7 @@ function Title({
         className="min-h-14 rounded-full bg-amber px-5 text-lg font-semibold text-ink"
         onClick={onStart}
       >
-        Start the night
+        {freeNightUsed && !signedIn ? "Sign in for another night" : "Start the night"}
       </button>
       <div className="grid grid-cols-2 gap-3">
         <button
@@ -480,6 +539,14 @@ function Title({
         {canon.toLocaleString()} of {CANON_TOTAL.toLocaleString()} canon nights · {legends} of{" "}
         {LEGEND_TOTAL} legends
       </p>
+      <p className="text-pretty text-sm text-stone">
+        {signedIn
+          ? "Signed in. The till will keep your nights."
+          : freeNightUsed
+            ? "The free night is filed. The next one wants a name."
+            : "The first night is free. No name required."}
+      </p>
+      {signedIn ? <UserButton /> : null}
 
       <details className="rounded-2xl bg-night-2 px-4 py-3">
         <summary className="min-h-11 font-medium text-paper">Break-room board</summary>
