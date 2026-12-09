@@ -1,10 +1,10 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { q as require_react, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Lock, c as Cookie, i as RotateCcw, l as BookOpen, n as Volume2, o as Eye, s as Copy, t as VolumeX, u as ArrowLeft } from "../_libs/lucide-react.mjs";
-import { n as GROK_PROVIDERS, r as hasGateSessionMarker } from "./router-CfOmsVeT.mjs";
-import { n as signIn, r as signOut, t as authClient } from "./client-BUqtA8yr.mjs";
+import { n as GROK_PROVIDERS, r as hasGateSessionMarker } from "./router-CFVJTyoD.mjs";
+import { n as signIn, r as signOut, t as authClient } from "./client-953bK2aE.mjs";
 import { n as persist, r as create, t as createJSONStorage } from "../_libs/zustand.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-DuaQv4la.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-BJn125NY.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var SCENES = [
@@ -1284,16 +1284,17 @@ function LoginGate({ onBack }) {
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "mt-3 text-pretty leading-relaxed",
-						children: "One shift is on the house. Sign in to keep the crumbs, the codex, and the next ten thousand nights."
+						children: "One shift is on the house. Sign in so the crumbs and the codex follow you to the next phone."
 					})
 				]
 			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)(EmailAuth, {}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "flex flex-col gap-3",
 				children: GROK_PROVIDERS.map((provider) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 					type: "button",
 					onClick: () => signIn(provider.providerId, { callbackURL: "/" }),
-					className: "min-h-12 rounded-full bg-paper px-5 font-semibold text-ink",
+					className: "min-h-12 rounded-full bg-night-2 px-5 font-semibold text-paper",
 					children: ["Continue with ", provider.label]
 				}, provider.providerId))
 			}),
@@ -1302,6 +1303,92 @@ function LoginGate({ onBack }) {
 				className: "min-h-11 self-start text-sm text-stone",
 				onClick: onBack,
 				children: "Back to the kiosk"
+			})
+		]
+	});
+}
+function EmailAuth() {
+	const [mode, setMode] = (0, import_react.useState)("in");
+	const [name, setName] = (0, import_react.useState)("");
+	const [email, setEmail] = (0, import_react.useState)("");
+	const [password, setPassword] = (0, import_react.useState)("");
+	const [error, setError] = (0, import_react.useState)(null);
+	const [busy, setBusy] = (0, import_react.useState)(false);
+	async function submit(event) {
+		event.preventDefault();
+		setBusy(true);
+		setError(null);
+		try {
+			const result = mode === "up" ? await authClient.signUp.email({
+				email,
+				password,
+				name: name || "Night clerk",
+				callbackURL: "/"
+			}) : await authClient.signIn.email({
+				email,
+				password,
+				callbackURL: "/"
+			});
+			if (result.error) {
+				setError(result.error.message ?? "The till did not take that.");
+				return;
+			}
+			window.location.assign("/");
+		} catch (caught) {
+			setError(caught instanceof Error ? caught.message : "The till did not take that.");
+		} finally {
+			setBusy(false);
+		}
+	}
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("form", {
+		onSubmit: submit,
+		className: "flex flex-col gap-3",
+		children: [
+			mode === "up" ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+				type: "text",
+				autoComplete: "name",
+				placeholder: "Name on the till",
+				value: name,
+				onChange: (event) => setName(event.target.value),
+				className: "min-h-12 rounded-full bg-night-2 px-4 text-paper placeholder:text-stone"
+			}) : null,
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+				type: "email",
+				required: true,
+				autoComplete: "email",
+				placeholder: "Email",
+				value: email,
+				onChange: (event) => setEmail(event.target.value),
+				className: "min-h-12 rounded-full bg-night-2 px-4 text-paper placeholder:text-stone"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("input", {
+				type: "password",
+				required: true,
+				minLength: 8,
+				autoComplete: mode === "up" ? "new-password" : "current-password",
+				placeholder: "Password",
+				value: password,
+				onChange: (event) => setPassword(event.target.value),
+				className: "min-h-12 rounded-full bg-night-2 px-4 text-paper placeholder:text-stone"
+			}),
+			error ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-sm text-amber",
+				children: error
+			}) : null,
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				type: "submit",
+				disabled: busy,
+				className: "min-h-12 rounded-full bg-amber px-5 font-semibold text-ink",
+				children: busy ? "Filing…" : mode === "up" ? "Open an account" : "Sign in"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				type: "button",
+				className: "min-h-11 text-sm text-stone",
+				onClick: () => {
+					setMode(mode === "up" ? "in" : "up");
+					setError(null);
+				},
+				children: mode === "up" ? "Already have a name? Sign in." : "No account yet? Open one."
 			})
 		]
 	});

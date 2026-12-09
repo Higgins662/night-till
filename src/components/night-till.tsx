@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type FormEvent, type ReactNode } from "react";
 import {
   ArrowLeft,
   BookOpen,
@@ -25,7 +25,7 @@ import {
   type Rarity,
 } from "@/lib/story/fate";
 import { COSTS, PACKS, useSave, type FrameId, type PackId } from "@/lib/game/save";
-import { GROK_PROVIDERS, authEnabled, signIn } from "@/lib/auth/client";
+import { GROK_PROVIDERS, authClient, authEnabled, signIn } from "@/lib/auth/client";
 import { UserButton } from "@/lib/auth/gates";
 import { useCurrentUserState } from "@/lib/auth/use-current-user";
 
@@ -406,30 +406,106 @@ function LoginGate({ onBack }: { onBack: () => void }) {
         <p className="text-xs font-semibold tracking-widest text-ink/60 uppercase">After the free night</p>
         <h1 className="mt-2 font-display text-4xl text-balance">The till wants a name.</h1>
         <p className="mt-3 text-pretty leading-relaxed">
-          One shift is on the house. Sign in to keep the crumbs, the codex, and the next ten
-          thousand nights.
+          One shift is on the house. Sign in so the crumbs and the codex follow you to the next phone.
         </p>
       </section>
+      <EmailAuth />
       <div className="flex flex-col gap-3">
-        {authEnabled ? (
-          GROK_PROVIDERS.map((provider) => (
-            <button
-              key={provider.providerId}
-              type="button"
-              onClick={() => signIn(provider.providerId, { callbackURL: "/" })}
-              className="min-h-12 rounded-full bg-paper px-5 font-semibold text-ink"
-            >
-              Continue with {provider.label}
-            </button>
-          ))
-        ) : (
-          <p className="text-sm text-stone">Sign-in is still off.</p>
-        )}
+        {authEnabled
+          ? GROK_PROVIDERS.map((provider) => (
+              <button
+                key={provider.providerId}
+                type="button"
+                onClick={() => signIn(provider.providerId, { callbackURL: "/" })}
+                className="min-h-12 rounded-full bg-night-2 px-5 font-semibold text-paper"
+              >
+                Continue with {provider.label}
+              </button>
+            ))
+          : null}
       </div>
       <button type="button" className="min-h-11 self-start text-sm text-stone" onClick={onBack}>
         Back to the kiosk
       </button>
     </main>
+  );
+}
+
+function EmailAuth() {
+  const [mode, setMode] = useState<"in" | "up">("in");
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
+
+  async function submit(event: FormEvent) {
+    event.preventDefault();
+    setBusy(true);
+    setError(null);
+    try {
+      const result =
+        mode === "up"
+          ? await authClient.signUp.email({ email, password, name: name || "Night clerk", callbackURL: "/" })
+          : await authClient.signIn.email({ email, password, callbackURL: "/" });
+      if (result.error) {
+        setError(result.error.message ?? "The till did not take that.");
+        return;
+      }
+      window.location.assign("/");
+    } catch (caught) {
+      setError(caught instanceof Error ? caught.message : "The till did not take that.");
+    } finally {
+      setBusy(false);
+    }
+  }
+
+  return (
+    <form onSubmit={submit} className="flex flex-col gap-3">
+      {mode === "up" ? (
+        <input
+          type="text"
+          autoComplete="name"
+          placeholder="Name on the till"
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          className="min-h-12 rounded-full bg-night-2 px-4 text-paper placeholder:text-stone"
+        />
+      ) : null}
+      <input
+        type="email"
+        required
+        autoComplete="email"
+        placeholder="Email"
+        value={email}
+        onChange={(event) => setEmail(event.target.value)}
+        className="min-h-12 rounded-full bg-night-2 px-4 text-paper placeholder:text-stone"
+      />
+      <input
+        type="password"
+        required
+        minLength={8}
+        autoComplete={mode === "up" ? "new-password" : "current-password"}
+        placeholder="Password"
+        value={password}
+        onChange={(event) => setPassword(event.target.value)}
+        className="min-h-12 rounded-full bg-night-2 px-4 text-paper placeholder:text-stone"
+      />
+      {error ? <p className="text-sm text-amber">{error}</p> : null}
+      <button type="submit" disabled={busy} className="min-h-12 rounded-full bg-amber px-5 font-semibold text-ink">
+        {busy ? "Filing…" : mode === "up" ? "Open an account" : "Sign in"}
+      </button>
+      <button
+        type="button"
+        className="min-h-11 text-sm text-stone"
+        onClick={() => {
+          setMode(mode === "up" ? "in" : "up");
+          setError(null);
+        }}
+      >
+        {mode === "up" ? "Already have a name? Sign in." : "No account yet? Open one."}
+      </button>
+    </form>
   );
 }
 

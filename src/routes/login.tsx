@@ -14,20 +14,20 @@ function Login() {
           follow you home.
         </p>
         <div className="mt-6 flex flex-col gap-3">
-          {authEnabled ? (
-            GROK_PROVIDERS.map((provider) => (
-              <button
-                key={provider.providerId}
-                type="button"
-                onClick={() => signIn(provider.providerId, { callbackURL: "/" })}
-                className="min-h-12 rounded-full bg-paper px-5 font-semibold text-ink"
-              >
-                Continue with {provider.label}
-              </button>
-            ))
-          ) : (
-            <p className="text-sm text-stone">Sign-in is still off.</p>
-          )}
+          {authEnabled
+            ? GROK_PROVIDERS.map((provider) => (
+                <button
+                  key={provider.providerId}
+                  type="button"
+                  onClick={() => signIn(provider.providerId, { callbackURL: "/" })}
+                  className="min-h-12 rounded-full bg-night-2 px-5 font-semibold text-paper"
+                >
+                  Continue with {provider.label}
+                </button>
+              ))
+            : (
+              <p className="text-sm text-stone">Sign-in is still off.</p>
+            )}
         </div>
         <Link to="/" className="mt-6 inline-block text-sm text-stone">
           Back to the kiosk

@@ -1,7 +1,7 @@
 import { x as require_jsx_runtime, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { n as GROK_PROVIDERS } from "./router-CfOmsVeT.mjs";
-import { n as signIn } from "./client-BUqtA8yr.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/login-BEfzcmqe.js
+import { n as GROK_PROVIDERS } from "./router-CFVJTyoD.mjs";
+import { n as signIn } from "./client-953bK2aE.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/login-DRS1gS_6.js
 var import_jsx_runtime = require_jsx_runtime();
 function Login() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {
@@ -26,7 +26,7 @@ function Login() {
 					children: GROK_PROVIDERS.map((provider) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						onClick: () => signIn(provider.providerId, { callbackURL: "/" }),
-						className: "min-h-12 rounded-full bg-paper px-5 font-semibold text-ink",
+						className: "min-h-12 rounded-full bg-night-2 px-5 font-semibold text-paper",
 						children: ["Continue with ", provider.label]
 					}, provider.providerId))
 				}),
