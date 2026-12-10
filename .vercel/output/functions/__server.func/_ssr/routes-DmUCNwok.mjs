@@ -1,10 +1,10 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { q as require_react, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Lock, c as BookOpen, i as RotateCcw, l as ArrowLeft, n as Volume2, o as Eye, s as Cookie, t as VolumeX } from "../_libs/lucide-react.mjs";
-import { n as GROK_PROVIDERS, r as hasGateSessionMarker } from "./router-CpSnn_1s.mjs";
-import { n as signIn, r as signOut, t as authClient } from "./client-CvzwZZFF.mjs";
+import { n as GROK_PROVIDERS, r as hasGateSessionMarker } from "./router-cmN80kW-.mjs";
+import { n as signIn, r as signOut, t as authClient } from "./client-B9hEuqxF.mjs";
 import { n as persist, r as create, t as createJSONStorage } from "../_libs/zustand.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-eC7K9-Mf.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-DmUCNwok.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var SCENES = [
@@ -1531,6 +1531,10 @@ function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn,
 					className: "text-pretty text-sm leading-relaxed text-stone",
 					children: progressLine(canon)
 				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-pretty text-sm text-stone",
+					children: "Crumbs are the till. Spend them on a look ahead, an undo, or the secret menu."
+				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 					className: "tabular-nums text-sm text-stone",
 					children: [
@@ -1671,21 +1675,17 @@ function Play({ scene, picks, cam, firstNight, hideAd, slushie, raccoonUnion, on
 						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Eye, {
 							className: "size-4 text-amber",
 							"aria-hidden": true
-						}), cam ? "Cam's running" : `Security cam · ${COSTS.cam}`]
+						}), cam ? "You can see the lean" : `Look ahead · ${COSTS.cam} crumbs`]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						className: "flex min-h-11 items-center gap-2 rounded-full bg-night-2 px-4 text-sm text-paper disabled:opacity-40",
 						onClick: onRewind,
 						disabled: picks.length === 0,
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {
-								className: "size-4 text-amber",
-								"aria-hidden": true
-							}),
-							"Second glance · ",
-							COSTS.rewind
-						]
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(RotateCcw, {
+							className: "size-4 text-amber",
+							"aria-hidden": true
+						}), picks.length === 0 ? "Nothing to undo yet" : `Undo the last choice · ${COSTS.rewind} crumbs`]
 					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 						type: "button",
@@ -1810,13 +1810,20 @@ function Receipt({ pay }) {
 	];
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 		className: "flex flex-col gap-1 text-sm",
-		children: [rows.map(([label, amount]) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "flex justify-between gap-4 tabular-nums",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: label }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["+", amount] })]
-		}, label)), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-			className: "mt-2 flex justify-between gap-4 border-t border-dashed border-ink/30 pt-2 font-semibold tabular-nums",
-			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Till" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["+", pay.total] })]
-		})]
+		children: [
+			rows.map(([label, amount]) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "flex justify-between gap-4 tabular-nums",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: label }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["+", amount] })]
+			}, label)),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				className: "mt-2 flex justify-between gap-4 border-t border-dashed border-ink/30 pt-2 font-semibold tabular-nums",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Till" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["+", pay.total] })]
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "mt-3 text-pretty text-sm leading-relaxed text-ink/70",
+				children: "Crumbs buy a look at the next choice, or an undo. After a few nights they stock a secret menu and the legendary nights."
+			})
+		]
 	});
 }
 function Codex({ found, notes, onBack, onOpen }) {

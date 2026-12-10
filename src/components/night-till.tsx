@@ -625,6 +625,9 @@ function Title({
       {!firstVisit ? (
         <>
           <p className="text-pretty text-sm leading-relaxed text-stone">{progressLine(canon)}</p>
+          <p className="text-pretty text-sm text-stone">
+            Crumbs are the till. Spend them on a look ahead, an undo, or the secret menu.
+          </p>
           <p className="tabular-nums text-sm text-stone">
             {canon.toLocaleString()} of {CANON_TOTAL.toLocaleString()} canon nights · {legends} of{" "}
             {LEGEND_TOTAL} legends
@@ -772,7 +775,7 @@ function Play({
             disabled={cam}
           >
             <Eye className="size-4 text-amber" aria-hidden />
-            {cam ? "Cam's running" : `Security cam · ${COSTS.cam}`}
+            {cam ? "You can see the lean" : `Look ahead · ${COSTS.cam} crumbs`}
           </button>
           <button
             type="button"
@@ -781,7 +784,7 @@ function Play({
             disabled={picks.length === 0}
           >
             <RotateCcw className="size-4 text-amber" aria-hidden />
-            Second glance · {COSTS.rewind}
+            {picks.length === 0 ? "Nothing to undo yet" : `Undo the last choice · ${COSTS.rewind} crumbs`}
           </button>
           <button type="button" className="min-h-11 rounded-full px-3 text-sm text-cherry" onClick={onAbandon}>
             Abandon shift
@@ -929,6 +932,10 @@ function Receipt({ pay }: { pay: PayBreakdown }) {
         <span>Till</span>
         <span>+{pay.total}</span>
       </div>
+      <p className="mt-3 text-pretty text-sm leading-relaxed text-ink/70">
+        Crumbs buy a look at the next choice, or an undo. After a few nights they stock a secret
+        menu and the legendary nights.
+      </p>
     </div>
   );
 }
