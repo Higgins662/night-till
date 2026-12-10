@@ -1,10 +1,10 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { q as require_react, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Lock, c as BookOpen, i as RotateCcw, l as ArrowLeft, n as Volume2, o as Eye, s as Cookie, t as VolumeX } from "../_libs/lucide-react.mjs";
-import { n as GROK_PROVIDERS, r as hasGateSessionMarker } from "./router-BEiLwNhH.mjs";
-import { n as signIn, r as signOut, t as authClient } from "./client-B8WqSjJN.mjs";
+import { n as GROK_PROVIDERS, r as hasGateSessionMarker } from "./router-wQDqjIwz.mjs";
+import { n as signIn, r as signOut, t as authClient } from "./client-BE47hQrt.mjs";
 import { n as persist, r as create, t as createJSONStorage } from "../_libs/zustand.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-CePrb9ZA.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-_eL5gZE7.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var SCENES = [
@@ -1173,36 +1173,44 @@ function Game() {
 						}
 					},
 					children: "Night Till"
-				}), screen === "play" || save.nights === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-sm text-stone",
-					children: screen === "play" ? `${scene + 1} of ${SCENES.length}` : ""
-				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-2",
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
+					children: [screen === "play" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "text-sm text-stone",
+						children: [
+							scene + 1,
+							" of ",
+							SCENES.length
+						]
+					}) : save.nights > 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
 						label: "Codex",
 						onClick: () => open("codex"),
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(BookOpen, {
 							className: "size-5",
 							"aria-hidden": true
 						})
-					}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					}) : null, screen === "play" || save.nights === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+						className: "flex min-h-11 items-center gap-1.5 rounded-full bg-night-2 px-3 text-amber",
+						"aria-label": `${save.crumbs} crumbs`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cookie, {
+							className: "size-4",
+							"aria-hidden": true
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "tabular-nums font-semibold",
+							children: save.crumbs
+						})]
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						className: "flex min-h-11 items-center gap-1.5 rounded-full bg-night-2 px-3 text-amber",
 						onClick: () => open("shop"),
-						children: [
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cookie, {
-								className: "size-4",
-								"aria-hidden": true
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "tabular-nums font-semibold",
-								children: save.crumbs
-							}),
-							/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-								className: "sr-only",
-								children: "crumbs, open the till"
-							})
-						]
+						"aria-label": `${save.crumbs} crumbs, open the till`,
+						children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Cookie, {
+							className: "size-4",
+							"aria-hidden": true
+						}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+							className: "tabular-nums font-semibold",
+							children: save.crumbs
+						})]
 					})]
 				})]
 			}),
