@@ -134,16 +134,6 @@ function Game() {
   }
 
   function startNight() {
-    if (freeNightUsed && !signedIn) {
-      if (isPending) {
-        setBanner("Checking the till…");
-        return;
-      }
-      setScreen("gate");
-      setBanner(null);
-      window.scrollTo(0, 0);
-      return;
-    }
     setScene(0);
     setPicks([]);
     setCam(false);
@@ -643,7 +633,7 @@ function Title({
         className="min-h-14 rounded-full bg-amber px-5 text-lg font-semibold text-ink"
         onClick={onStart}
       >
-        {freeNightUsed && !signedIn ? "Sign in for another night" : "Start the night"}
+        Start the night
       </button>
       {!firstVisit ? (
         <div className="grid grid-cols-2 gap-3">
@@ -674,9 +664,7 @@ function Title({
           <p className="text-pretty text-sm text-stone">
             {signedIn
               ? "Signed in. The till will keep your nights."
-              : freeNightUsed
-                ? "The free night is filed. The next one wants a name."
-                : "The first night is free. No name required."}
+              : "Dev branch. No sign-in. Nights stay on this browser."}
           </p>
           {signedIn ? <UserButton /> : null}
         </>

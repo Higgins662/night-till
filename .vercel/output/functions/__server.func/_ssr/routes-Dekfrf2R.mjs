@@ -1,10 +1,10 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { q as require_react, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Lock, c as BookOpen, i as RotateCcw, l as ArrowLeft, n as Volume2, o as Eye, s as Cookie, t as VolumeX } from "../_libs/lucide-react.mjs";
-import { n as GROK_PROVIDERS, r as hasGateSessionMarker } from "./router-BEiLwNhH.mjs";
-import { n as signIn, r as signOut, t as authClient } from "./client-B8WqSjJN.mjs";
+import { n as GROK_PROVIDERS, r as hasGateSessionMarker } from "./router-Cls17T0T.mjs";
+import { n as signIn, r as signOut, t as authClient } from "./client-Bo5MCd1O.mjs";
 import { n as persist, r as create, t as createJSONStorage } from "../_libs/zustand.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-CePrb9ZA.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-Dekfrf2R.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var SCENES = [
@@ -1069,16 +1069,6 @@ function Game() {
 		window.scrollTo(0, 0);
 	}
 	function startNight() {
-		if (freeNightUsed && !signedIn) {
-			if (isPending) {
-				setBanner("Checking the till…");
-				return;
-			}
-			setScreen("gate");
-			setBanner(null);
-			window.scrollTo(0, 0);
-			return;
-		}
 		setScene(0);
 		setPicks([]);
 		setCam(false);
@@ -1589,7 +1579,7 @@ function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn,
 				type: "button",
 				className: "min-h-14 rounded-full bg-amber px-5 text-lg font-semibold text-ink",
 				onClick: onStart,
-				children: freeNightUsed && !signedIn ? "Sign in for another night" : "Start the night"
+				children: "Start the night"
 			}),
 			!firstVisit ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "grid grid-cols-2 gap-3",
@@ -1626,7 +1616,7 @@ function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn,
 				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-pretty text-sm text-stone",
-					children: signedIn ? "Signed in. The till will keep your nights." : freeNightUsed ? "The free night is filed. The next one wants a name." : "The first night is free. No name required."
+					children: signedIn ? "Signed in. The till will keep your nights." : "Dev branch. No sign-in. Nights stay on this browser."
 				}),
 				signedIn ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserButton, {}) : null
 			] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
