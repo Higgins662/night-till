@@ -1,4 +1,4 @@
-//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-DHrEMR2v.js
+//#region node_modules/.nitro/vite/services/ssr/assets/_tanstack-start-manifest_v-B7VyNIpO.js
 var tsrStartManifest = () => ({ routes: {
 	__root__: {
 		filePath: "/workspace/src/routes/__root.tsx",
@@ -7,22 +7,22 @@ var tsrStartManifest = () => ({ routes: {
 			"/login",
 			"/api/auth/$"
 		],
-		preloads: ["/assets/index-DBUieOMg.js"],
+		preloads: ["/assets/index-hbghhc6X.js"],
 		scripts: [{ attrs: {
 			type: "module",
 			async: !0,
-			src: "/assets/index-DBUieOMg.js"
+			src: "/assets/index-hbghhc6X.js"
 		} }]
 	},
 	"/": {
 		filePath: "/workspace/src/routes/index.tsx",
 		children: void 0,
-		preloads: ["/assets/routes-CV-5ZqSA.js", "/assets/client-C0pumWEg.js"]
+		preloads: ["/assets/routes-BVIvcVSj.js", "/assets/client-CMSNbdyG.js"]
 	},
 	"/login": {
 		filePath: "/workspace/src/routes/login.tsx",
 		children: void 0,
-		preloads: ["/assets/login-Cq8AhOHl.js", "/assets/client-C0pumWEg.js"]
+		preloads: ["/assets/login-C-R_n_2S.js", "/assets/client-CMSNbdyG.js"]
 	}
 } });
 //#endregion

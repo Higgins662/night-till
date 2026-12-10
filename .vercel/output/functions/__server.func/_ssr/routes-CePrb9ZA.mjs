@@ -1,10 +1,10 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { q as require_react, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Lock, c as BookOpen, i as RotateCcw, l as ArrowLeft, n as Volume2, o as Eye, s as Cookie, t as VolumeX } from "../_libs/lucide-react.mjs";
-import { n as GROK_PROVIDERS, r as hasGateSessionMarker } from "./router-cmN80kW-.mjs";
-import { n as signIn, r as signOut, t as authClient } from "./client-B9hEuqxF.mjs";
+import { n as GROK_PROVIDERS, r as hasGateSessionMarker } from "./router-BEiLwNhH.mjs";
+import { n as signIn, r as signOut, t as authClient } from "./client-B8WqSjJN.mjs";
 import { n as persist, r as create, t as createJSONStorage } from "../_libs/zustand.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-DmUCNwok.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-CePrb9ZA.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var SCENES = [
@@ -1220,6 +1220,7 @@ function Game() {
 				freeNightUsed,
 				signedIn,
 				firstVisit: save.nights === 0,
+				secondNight: save.nights === 1,
 				onStart: startNight,
 				onShop: () => open("shop"),
 				onCodex: () => open("codex"),
@@ -1453,6 +1454,83 @@ function EmailAuth() {
 		]
 	});
 }
+function CrumbBriefing() {
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+		className: "ticket px-6 py-5 shadow-2xl",
+		children: [
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "text-xs font-semibold tracking-widest text-ink/60 uppercase",
+				children: "Before the second night"
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h2", {
+				className: "mt-2 font-display text-3xl text-balance",
+				children: "The till paid you in crumbs."
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				className: "mt-2 text-pretty leading-relaxed",
+				children: "They are pocket change for this shift. Spend them when a choice feels blind."
+			}),
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+				className: "mt-4",
+				children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CrumbGuide, {})
+			})
+		]
+	});
+}
+function CrumbGuide() {
+	const rows = [
+		[
+			"Look ahead",
+			`${COSTS.cam}`,
+			"See what a choice leans toward before you pick it."
+		],
+		[
+			"Undo",
+			`${COSTS.rewind}`,
+			"Take back the last choice."
+		],
+		[
+			"Sky slushie",
+			`${COSTS.slushie}`,
+			"A sixth thing to put on the counter. Stays stocked."
+		],
+		[
+			"Raccoon Local 404",
+			`${COSTS.union}`,
+			"A sixth way to meet the dawn."
+		],
+		[
+			"Receipt frame",
+			`${COSTS.frame}`,
+			"Dresses the filing. Purely vain."
+		],
+		[
+			"Sticky note",
+			`${COSTS.note}`,
+			"The six exact steps of a legendary night."
+		]
+	];
+	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("ul", {
+		className: "flex flex-col gap-3",
+		children: rows.map(([name, cost, why]) => /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("li", {
+			className: "text-pretty text-sm leading-relaxed",
+			children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "font-semibold",
+					children: name
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", {
+					className: "tabular-nums text-ink/60",
+					children: [" · ", cost]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
+					className: "mt-0.5 block text-ink/70",
+					children: why
+				})
+			]
+		}, name))
+	});
+}
 function IconButton({ label, onClick, children }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 		type: "button",
@@ -1462,7 +1540,7 @@ function IconButton({ label, onClick, children }) {
 		children
 	});
 }
-function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn, firstVisit, onStart, onShop, onCodex, onClaim, onSound }) {
+function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn, firstVisit, secondNight, onStart, onShop, onCodex, onClaim, onSound }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 		className: "flex flex-1 flex-col gap-5 px-4 pb-10",
 		children: [
@@ -1506,6 +1584,7 @@ function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn,
 					})
 				]
 			}) : null,
+			secondNight ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CrumbBriefing, {}) : null,
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
 				className: "min-h-14 rounded-full bg-amber px-5 text-lg font-semibold text-ink",
@@ -1531,10 +1610,6 @@ function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn,
 					className: "text-pretty text-sm leading-relaxed text-stone",
 					children: progressLine(canon)
 				}),
-				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-					className: "text-pretty text-sm text-stone",
-					children: "Crumbs are the till. Spend them on a look ahead, an undo, or the secret menu."
-				}),
 				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 					className: "tabular-nums text-sm text-stone",
 					children: [
@@ -1558,6 +1633,16 @@ function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn,
 				className: "text-pretty text-sm text-stone",
 				children: "Six choices. Then dawn files the rest."
 			}),
+			!firstVisit && !secondNight ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
+				className: "rounded-2xl bg-night-2 px-4 py-3",
+				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("summary", {
+					className: "min-h-11 font-medium text-paper",
+					children: "What crumbs buy"
+				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
+					className: "pb-2 pt-3",
+					children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(CrumbGuide, {})
+				})]
+			}) : null,
 			!firstVisit ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
 				className: "rounded-2xl bg-night-2 px-4 py-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("summary", {

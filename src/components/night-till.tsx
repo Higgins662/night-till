@@ -275,6 +275,7 @@ function Game() {
           freeNightUsed={freeNightUsed}
           signedIn={signedIn}
           firstVisit={save.nights === 0}
+          secondNight={save.nights === 1}
           onStart={startNight}
           onShop={() => open("shop")}
           onCodex={() => open("codex")}
@@ -515,6 +516,43 @@ function EmailAuth() {
   );
 }
 
+function CrumbBriefing() {
+  return (
+    <section className="ticket px-6 py-5 shadow-2xl">
+      <p className="text-xs font-semibold tracking-widest text-ink/60 uppercase">Before the second night</p>
+      <h2 className="mt-2 font-display text-3xl text-balance">The till paid you in crumbs.</h2>
+      <p className="mt-2 text-pretty leading-relaxed">
+        They are pocket change for this shift. Spend them when a choice feels blind.
+      </p>
+      <div className="mt-4">
+        <CrumbGuide />
+      </div>
+    </section>
+  );
+}
+
+function CrumbGuide() {
+  const rows = [
+    ["Look ahead", `${COSTS.cam}`, "See what a choice leans toward before you pick it."],
+    ["Undo", `${COSTS.rewind}`, "Take back the last choice."],
+    ["Sky slushie", `${COSTS.slushie}`, "A sixth thing to put on the counter. Stays stocked."],
+    ["Raccoon Local 404", `${COSTS.union}`, "A sixth way to meet the dawn."],
+    ["Receipt frame", `${COSTS.frame}`, "Dresses the filing. Purely vain."],
+    ["Sticky note", `${COSTS.note}`, "The six exact steps of a legendary night."],
+  ] as const;
+  return (
+    <ul className="flex flex-col gap-3">
+      {rows.map(([name, cost, why]) => (
+        <li key={name} className="text-pretty text-sm leading-relaxed">
+          <span className="font-semibold">{name}</span>
+          <span className="tabular-nums text-ink/60"> · {cost}</span>
+          <span className="mt-0.5 block text-ink/70">{why}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 function IconButton({
   label,
   onClick,
@@ -545,6 +583,7 @@ function Title({
   freeNightUsed,
   signedIn,
   firstVisit,
+  secondNight,
   onStart,
   onShop,
   onCodex,
@@ -559,6 +598,7 @@ function Title({
   freeNightUsed: boolean;
   signedIn: boolean;
   firstVisit: boolean;
+  secondNight: boolean;
   onStart: () => void;
   onShop: () => void;
   onCodex: () => void;
@@ -596,6 +636,8 @@ function Title({
         </section>
       ) : null}
 
+      {secondNight ? <CrumbBriefing /> : null}
+
       <button
         type="button"
         className="min-h-14 rounded-full bg-amber px-5 text-lg font-semibold text-ink"
@@ -625,9 +667,6 @@ function Title({
       {!firstVisit ? (
         <>
           <p className="text-pretty text-sm leading-relaxed text-stone">{progressLine(canon)}</p>
-          <p className="text-pretty text-sm text-stone">
-            Crumbs are the till. Spend them on a look ahead, an undo, or the secret menu.
-          </p>
           <p className="tabular-nums text-sm text-stone">
             {canon.toLocaleString()} of {CANON_TOTAL.toLocaleString()} canon nights · {legends} of{" "}
             {LEGEND_TOTAL} legends
@@ -644,6 +683,15 @@ function Title({
       ) : (
         <p className="text-pretty text-sm text-stone">Six choices. Then dawn files the rest.</p>
       )}
+
+      {!firstVisit && !secondNight ? (
+        <details className="rounded-2xl bg-night-2 px-4 py-3">
+          <summary className="min-h-11 font-medium text-paper">What crumbs buy</summary>
+          <div className="pb-2 pt-3">
+            <CrumbGuide />
+          </div>
+        </details>
+      ) : null}
 
       {!firstVisit ? (
         <details className="rounded-2xl bg-night-2 px-4 py-3">
