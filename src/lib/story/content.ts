@@ -22,7 +22,7 @@ export const SCENES: Scene[] = [
     id: "open",
     kicker: "Clock-in",
     intro:
-      "The lot is a dark lake with painted lines. Bite-Size sits in it like a lit tooth. Your name tag is already tired. The till is not. How do you open?",
+      "The lot is a dark lake with painted lines. Bite-Size sits in it like a lit tooth. Your name tag is already tired. How do you open the night?",
     choices: [
       {
         id: "neon",
@@ -74,7 +74,7 @@ export const SCENES: Scene[] = [
   {
     id: "guest",
     kicker: "First through the door",
-    intro: "Something arrives the way weather arrives: already decided. Who gets the counter?",
+    intro: "The door has an opinion about who belongs here. Who gets the counter?",
     choices: [
       {
         id: "kid",
@@ -126,7 +126,7 @@ export const SCENES: Scene[] = [
   {
     id: "offer",
     kicker: "What you put on the counter",
-    intro: "They are waiting. Or the room is. Same posture. What do you serve?",
+    intro: "They are at the counter. What do you put in front of them?",
     choices: [
       {
         id: "dog",
@@ -188,7 +188,7 @@ export const SCENES: Scene[] = [
   {
     id: "snap",
     kicker: "What snaps",
-    intro: "Then the kiosk, which has been patient for years, picks one thing to stop doing.",
+    intro: "The kiosk has been patient for years. Tonight it picks one thing to stop doing.",
     choices: [
       {
         id: "freezer",
@@ -231,7 +231,7 @@ export const SCENES: Scene[] = [
   {
     id: "ally",
     kicker: "Who you side with",
-    intro: "Everybody wants a side. The till wants a number. You get one call, or none.",
+    intro: "You get one call. Who do you side with?",
     choices: [
       {
         id: "corp",
@@ -274,8 +274,7 @@ export const SCENES: Scene[] = [
   {
     id: "dawn",
     kicker: "How dawn files you",
-    intro:
-      "The lot goes the color of a receipt left in a window. File yourself before the day shift believes in you.",
+    intro: "The lot goes the color of a receipt left in a window. How do you file the night?",
     choices: [
       {
         id: "walk",

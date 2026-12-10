@@ -239,20 +239,26 @@ function Game() {
         >
           Night Till
         </button>
-        <div className="flex items-center gap-2">
-          <IconButton label="Codex" onClick={() => open("codex")}>
-            <BookOpen className="size-5" aria-hidden />
-          </IconButton>
-          <button
-            type="button"
-            className="flex min-h-11 items-center gap-1.5 rounded-full bg-night-2 px-3 text-amber"
-            onClick={() => open("shop")}
-          >
-            <Cookie className="size-4" aria-hidden />
-            <span className="tabular-nums font-semibold">{save.crumbs}</span>
-            <span className="sr-only">crumbs, open the till</span>
-          </button>
-        </div>
+        {screen === "play" ? (
+          <p className="text-sm text-stone">
+            {scene + 1} of {SCENES.length}
+          </p>
+        ) : (
+          <div className="flex items-center gap-2">
+            <IconButton label="Codex" onClick={() => open("codex")}>
+              <BookOpen className="size-5" aria-hidden />
+            </IconButton>
+            <button
+              type="button"
+              className="flex min-h-11 items-center gap-1.5 rounded-full bg-night-2 px-3 text-amber"
+              onClick={() => open("shop")}
+            >
+              <Cookie className="size-4" aria-hidden />
+              <span className="tabular-nums font-semibold">{save.crumbs}</span>
+              <span className="sr-only">crumbs, open the till</span>
+            </button>
+          </div>
+        )}
       </header>
 
       {banner ? (
@@ -270,6 +276,7 @@ function Game() {
           notes={save.notes}
           freeNightUsed={freeNightUsed}
           signedIn={signedIn}
+          firstVisit={save.nights === 0}
           onStart={startNight}
           onShop={() => open("shop")}
           onCodex={() => open("codex")}
@@ -290,7 +297,8 @@ function Game() {
           scene={scene}
           picks={picks}
           cam={cam}
-          hideAd={hideAd || save.silence}
+          firstNight={save.nights === 0}
+          hideAd={hideAd || save.silence || save.nights === 0}
           slushie={save.slushie}
           raccoonUnion={save.raccoonUnion}
           onChoose={choose}
@@ -538,6 +546,7 @@ function Title({
   notes,
   freeNightUsed,
   signedIn,
+  firstVisit,
   onStart,
   onShop,
   onCodex,
@@ -551,6 +560,7 @@ function Title({
   notes: string[];
   freeNightUsed: boolean;
   signedIn: boolean;
+  firstVisit: boolean;
   onStart: () => void;
   onShop: () => void;
   onCodex: () => void;
@@ -573,9 +583,7 @@ function Title({
       <section className="ticket px-6 py-5 shadow-2xl">
         <p className="text-xs font-semibold tracking-widest text-ink/60 uppercase">Tonight</p>
         <p className="mt-2 text-pretty leading-relaxed">{dailyBlurb()}</p>
-        {claimed ? (
-          <p className="mt-3 text-sm text-ink/70">The till is already warm today.</p>
-        ) : (
+        {!firstVisit && !claimed ? (
           <button
             type="button"
             className="mt-4 min-h-12 w-full rounded-full bg-ink px-4 font-semibold text-paper"
@@ -583,7 +591,9 @@ function Title({
           >
             Warm the till · +{COSTS.daily} crumbs
           </button>
-        )}
+        ) : claimed ? (
+          <p className="mt-3 text-sm text-ink/70">The till is already warm today.</p>
+        ) : null}
       </section>
 
       <button
@@ -593,50 +603,60 @@ function Title({
       >
         {freeNightUsed && !signedIn ? "Sign in for another night" : "Start the night"}
       </button>
-      <div className="grid grid-cols-2 gap-3">
-        <button
-          type="button"
-          className="min-h-12 rounded-full bg-night-2 px-4 font-medium text-paper"
-          onClick={onCodex}
-        >
-          Codex
-        </button>
-        <button
-          type="button"
-          className="min-h-12 rounded-full bg-night-2 px-4 font-medium text-paper"
-          onClick={onShop}
-        >
-          The till
-        </button>
-      </div>
+      {!firstVisit ? (
+        <div className="grid grid-cols-2 gap-3">
+          <button
+            type="button"
+            className="min-h-12 rounded-full bg-night-2 px-4 font-medium text-paper"
+            onClick={onCodex}
+          >
+            Codex
+          </button>
+          <button
+            type="button"
+            className="min-h-12 rounded-full bg-night-2 px-4 font-medium text-paper"
+            onClick={onShop}
+          >
+            The till
+          </button>
+        </div>
+      ) : null}
 
-      <p className="text-pretty text-sm leading-relaxed text-stone">{progressLine(canon)}</p>
-      <p className="tabular-nums text-sm text-stone">
-        {canon.toLocaleString()} of {CANON_TOTAL.toLocaleString()} canon nights · {legends} of{" "}
-        {LEGEND_TOTAL} legends
-      </p>
-      <p className="text-pretty text-sm text-stone">
-        {signedIn
-          ? "Signed in. The till will keep your nights."
-          : freeNightUsed
-            ? "The free night is filed. The next one wants a name."
-            : "The first night is free. No name required."}
-      </p>
-      {signedIn ? <UserButton /> : null}
+      {!firstVisit ? (
+        <>
+          <p className="text-pretty text-sm leading-relaxed text-stone">{progressLine(canon)}</p>
+          <p className="tabular-nums text-sm text-stone">
+            {canon.toLocaleString()} of {CANON_TOTAL.toLocaleString()} canon nights · {legends} of{" "}
+            {LEGEND_TOTAL} legends
+          </p>
+          <p className="text-pretty text-sm text-stone">
+            {signedIn
+              ? "Signed in. The till will keep your nights."
+              : freeNightUsed
+                ? "The free night is filed. The next one wants a name."
+                : "The first night is free. No name required."}
+          </p>
+          {signedIn ? <UserButton /> : null}
+        </>
+      ) : (
+        <p className="text-pretty text-sm text-stone">Six choices. Then dawn files the rest.</p>
+      )}
 
-      <details className="rounded-2xl bg-night-2 px-4 py-3">
-        <summary className="min-h-11 font-medium text-paper">Break-room board</summary>
-        <ul className="mt-3 flex flex-col gap-3 pb-2">
-          {LEGENDS.map((legend) => (
-            <li key={legend.id} className="text-pretty text-sm leading-relaxed text-stone">
-              {legend.rumor}
-              {notes.includes(legend.id) ? (
-                <span className="mt-1 block text-amber">{legend.note}</span>
-              ) : null}
-            </li>
-          ))}
-        </ul>
-      </details>
+      {!firstVisit ? (
+        <details className="rounded-2xl bg-night-2 px-4 py-3">
+          <summary className="min-h-11 font-medium text-paper">Break-room board</summary>
+          <ul className="mt-3 flex flex-col gap-3 pb-2">
+            {LEGENDS.map((legend) => (
+              <li key={legend.id} className="text-pretty text-sm leading-relaxed text-stone">
+                {legend.rumor}
+                {notes.includes(legend.id) ? (
+                  <span className="mt-1 block text-amber">{legend.note}</span>
+                ) : null}
+              </li>
+            ))}
+          </ul>
+        </details>
+      ) : null}
 
       <button
         type="button"
@@ -654,6 +674,7 @@ function Play({
   scene,
   picks,
   cam,
+  firstNight,
   hideAd,
   slushie,
   raccoonUnion,
@@ -668,6 +689,7 @@ function Play({
   scene: number;
   picks: number[];
   cam: boolean;
+  firstNight: boolean;
   hideAd: boolean;
   slushie: boolean;
   raccoonUnion: boolean;
@@ -686,16 +708,8 @@ function Play({
 
   return (
     <main className="flex flex-1 flex-col gap-4 px-4 pb-8">
-      <div className="flex gap-1" aria-hidden>
-        {SCENES.map((item, index) => (
-          <span
-            key={item.id}
-            className={index <= scene ? "h-1.5 flex-1 rounded-full bg-amber" : "h-1.5 flex-1 rounded-full bg-night-2"}
-          />
-        ))}
-      </div>
       <p className="text-xs font-semibold tracking-widest text-stone uppercase">
-        {beat.kicker} · {scene + 1} of {SCENES.length}
+        {beat.kicker}
       </p>
 
       {!hideAd && scene === 3 ? (
@@ -730,45 +744,54 @@ function Play({
       </article>
 
       <div className="flex flex-col gap-2">
-        {beat.choices.map((choice, index) => (
-          <ChoiceButton
-            key={choice.id}
-            index={index}
-            choice={choice}
-            cam={cam}
-            locked={
-              (choice.premium === "slushie" && !slushie) ||
-              (choice.premium === "union" && !raccoonUnion)
-            }
-            onChoose={() => onChoose(index)}
-            onLocked={() => choice.premium && onLocked(choice.premium)}
-          />
-        ))}
+        {beat.choices.map((choice, index) => {
+          if (firstNight && choice.premium) return null;
+          return (
+            <ChoiceButton
+              key={choice.id}
+              index={index}
+              choice={choice}
+              cam={cam}
+              locked={
+                (choice.premium === "slushie" && !slushie) ||
+                (choice.premium === "union" && !raccoonUnion)
+              }
+              onChoose={() => onChoose(index)}
+              onLocked={() => choice.premium && onLocked(choice.premium)}
+            />
+          );
+        })}
       </div>
 
-      <div className="mt-1 flex flex-wrap gap-2">
-        <button
-          type="button"
-          className="flex min-h-11 items-center gap-2 rounded-full bg-night-2 px-4 text-sm text-paper"
-          onClick={onCam}
-          disabled={cam}
-        >
-          <Eye className="size-4 text-amber" aria-hidden />
-          {cam ? "Cam's running" : `Security cam · ${COSTS.cam}`}
+      {!firstNight ? (
+        <div className="mt-1 flex flex-wrap gap-2">
+          <button
+            type="button"
+            className="flex min-h-11 items-center gap-2 rounded-full bg-night-2 px-4 text-sm text-paper"
+            onClick={onCam}
+            disabled={cam}
+          >
+            <Eye className="size-4 text-amber" aria-hidden />
+            {cam ? "Cam's running" : `Security cam · ${COSTS.cam}`}
+          </button>
+          <button
+            type="button"
+            className="flex min-h-11 items-center gap-2 rounded-full bg-night-2 px-4 text-sm text-paper disabled:opacity-40"
+            onClick={onRewind}
+            disabled={picks.length === 0}
+          >
+            <RotateCcw className="size-4 text-amber" aria-hidden />
+            Second glance · {COSTS.rewind}
+          </button>
+          <button type="button" className="min-h-11 rounded-full px-3 text-sm text-cherry" onClick={onAbandon}>
+            Abandon shift
+          </button>
+        </div>
+      ) : (
+        <button type="button" className="min-h-11 self-start text-sm text-stone" onClick={onAbandon}>
+          Leave the shift
         </button>
-        <button
-          type="button"
-          className="flex min-h-11 items-center gap-2 rounded-full bg-night-2 px-4 text-sm text-paper disabled:opacity-40"
-          onClick={onRewind}
-          disabled={picks.length === 0}
-        >
-          <RotateCcw className="size-4 text-amber" aria-hidden />
-          Second glance · {COSTS.rewind}
-        </button>
-        <button type="button" className="min-h-11 rounded-full px-3 text-sm text-cherry" onClick={onAbandon}>
-          Abandon shift
-        </button>
-      </div>
+      )}
       <p className="hidden text-sm text-stone sm:block">Keys 1 through {beat.choices.length} pick a path.</p>
     </main>
   );
@@ -854,14 +877,16 @@ function Ending({
         <p className="mt-3">
           <RarityPill rarity={fate.rarity} />
         </p>
-        <p className="mt-3 text-sm leading-relaxed text-ink/70">{fate.crumbs}</p>
         <div className="my-4 border-t border-dashed border-ink/30" />
-        <div className="flex flex-col gap-3">
-          {fate.lines.map((line, index) => (
+        <div className="flex flex-col gap-4">
+          {fate.transcript.map((line, index) => (
             <p key={`${index}-${line.slice(0, 24)}`} className="text-pretty leading-relaxed">
               {line}
             </p>
           ))}
+          {fate.lines.at(-1) && fate.legendId ? (
+            <p className="text-pretty leading-relaxed">{fate.lines.at(-1)}</p>
+          ) : null}
         </div>
         {pay ? (
           <>
@@ -878,7 +903,7 @@ function Ending({
 
       {showNight ? (
         <div className="flex flex-col gap-3 rounded-2xl bg-night-2 px-4 py-4">
-          {fate.transcript.map((line, index) => (
+          {fate.lines.map((line, index) => (
             <p key={`${index}-${line.slice(0, 24)}`} className="text-pretty text-sm leading-relaxed text-paper">
               {line}
             </p>

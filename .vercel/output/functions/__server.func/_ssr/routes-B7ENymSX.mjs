@@ -1,17 +1,17 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { q as require_react, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
 import { a as Lock, c as Cookie, i as RotateCcw, l as BookOpen, n as Volume2, o as Eye, s as Copy, t as VolumeX, u as ArrowLeft } from "../_libs/lucide-react.mjs";
-import { n as GROK_PROVIDERS, r as hasGateSessionMarker } from "./router-CFVJTyoD.mjs";
-import { n as signIn, r as signOut, t as authClient } from "./client-953bK2aE.mjs";
+import { n as GROK_PROVIDERS, r as hasGateSessionMarker } from "./router-DTNeoX1L.mjs";
+import { n as signIn, r as signOut, t as authClient } from "./client-uzDZD_NM.mjs";
 import { n as persist, r as create, t as createJSONStorage } from "../_libs/zustand.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-BJn125NY.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-B7ENymSX.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var SCENES = [
 	{
 		id: "open",
 		kicker: "Clock-in",
-		intro: "The lot is a dark lake with painted lines. Bite-Size sits in it like a lit tooth. Your name tag is already tired. The till is not. How do you open?",
+		intro: "The lot is a dark lake with painted lines. Bite-Size sits in it like a lit tooth. Your name tag is already tired. How do you open the night?",
 		choices: [
 			{
 				id: "neon",
@@ -58,7 +58,7 @@ var SCENES = [
 	{
 		id: "guest",
 		kicker: "First through the door",
-		intro: "Something arrives the way weather arrives: already decided. Who gets the counter?",
+		intro: "The door has an opinion about who belongs here. Who gets the counter?",
 		choices: [
 			{
 				id: "kid",
@@ -105,7 +105,7 @@ var SCENES = [
 	{
 		id: "offer",
 		kicker: "What you put on the counter",
-		intro: "They are waiting. Or the room is. Same posture. What do you serve?",
+		intro: "They are at the counter. What do you put in front of them?",
 		choices: [
 			{
 				id: "dog",
@@ -161,7 +161,7 @@ var SCENES = [
 	{
 		id: "snap",
 		kicker: "What snaps",
-		intro: "Then the kiosk, which has been patient for years, picks one thing to stop doing.",
+		intro: "The kiosk has been patient for years. Tonight it picks one thing to stop doing.",
 		choices: [
 			{
 				id: "freezer",
@@ -200,7 +200,7 @@ var SCENES = [
 	{
 		id: "ally",
 		kicker: "Who you side with",
-		intro: "Everybody wants a side. The till wants a number. You get one call, or none.",
+		intro: "You get one call. Who do you side with?",
 		choices: [
 			{
 				id: "corp",
@@ -239,7 +239,7 @@ var SCENES = [
 	{
 		id: "dawn",
 		kicker: "How dawn files you",
-		intro: "The lot goes the color of a receipt left in a window. File yourself before the day shift believes in you.",
+		intro: "The lot goes the color of a receipt left in a window. How do you file the night?",
 		choices: [
 			{
 				id: "walk",
@@ -1118,7 +1118,14 @@ function Game() {
 						}
 					},
 					children: "Night Till"
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+				}), screen === "play" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+					className: "text-sm text-stone",
+					children: [
+						scene + 1,
+						" of ",
+						SCENES.length
+					]
+				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
 						label: "Codex",
@@ -1161,6 +1168,7 @@ function Game() {
 				notes: save.notes,
 				freeNightUsed,
 				signedIn,
+				firstVisit: save.nights === 0,
 				onStart: startNight,
 				onShop: () => open("shop"),
 				onCodex: () => open("codex"),
@@ -1177,7 +1185,8 @@ function Game() {
 				scene,
 				picks,
 				cam,
-				hideAd: hideAd || save.silence,
+				firstNight: save.nights === 0,
+				hideAd: hideAd || save.silence || save.nights === 0,
 				slushie: save.slushie,
 				raccoonUnion: save.raccoonUnion,
 				onChoose: choose,
@@ -1402,7 +1411,7 @@ function IconButton({ label, onClick, children }) {
 		children
 	});
 }
-function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn, onStart, onShop, onCodex, onClaim, onSound }) {
+function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn, firstVisit, onStart, onShop, onCodex, onClaim, onSound }) {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 		className: "flex flex-1 flex-col gap-5 px-4 pb-10",
 		children: [
@@ -1431,10 +1440,7 @@ function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn,
 						className: "mt-2 text-pretty leading-relaxed",
 						children: dailyBlurb()
 					}),
-					claimed ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-3 text-sm text-ink/70",
-						children: "The till is already warm today."
-					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					!firstVisit && !claimed ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						className: "mt-4 min-h-12 w-full rounded-full bg-ink px-4 font-semibold text-paper",
 						onClick: onClaim,
@@ -1443,7 +1449,10 @@ function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn,
 							COSTS.daily,
 							" crumbs"
 						]
-					})
+					}) : claimed ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "mt-3 text-sm text-ink/70",
+						children: "The till is already warm today."
+					}) : null
 				]
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
@@ -1452,7 +1461,7 @@ function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn,
 				onClick: onStart,
 				children: freeNightUsed && !signedIn ? "Sign in for another night" : "Start the night"
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			!firstVisit ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "grid grid-cols-2 gap-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 					type: "button",
@@ -1465,31 +1474,36 @@ function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn,
 					onClick: onShop,
 					children: "The till"
 				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-				className: "text-pretty text-sm leading-relaxed text-stone",
-				children: progressLine(canon)
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
-				className: "tabular-nums text-sm text-stone",
-				children: [
-					canon.toLocaleString(),
-					" of ",
-					CANON_TOTAL.toLocaleString(),
-					" canon nights · ",
-					legends,
-					" of",
-					" ",
-					LEGEND_TOTAL,
-					" legends"
-				]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+			}) : null,
+			!firstVisit ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-pretty text-sm leading-relaxed text-stone",
+					children: progressLine(canon)
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+					className: "tabular-nums text-sm text-stone",
+					children: [
+						canon.toLocaleString(),
+						" of ",
+						CANON_TOTAL.toLocaleString(),
+						" canon nights · ",
+						legends,
+						" of",
+						" ",
+						LEGEND_TOTAL,
+						" legends"
+					]
+				}),
+				/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					className: "text-pretty text-sm text-stone",
+					children: signedIn ? "Signed in. The till will keep your nights." : freeNightUsed ? "The free night is filed. The next one wants a name." : "The first night is free. No name required."
+				}),
+				signedIn ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserButton, {}) : null
+			] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-pretty text-sm text-stone",
-				children: signedIn ? "Signed in. The till will keep your nights." : freeNightUsed ? "The free night is filed. The next one wants a name." : "The first night is free. No name required."
+				children: "Six choices. Then dawn files the rest."
 			}),
-			signedIn ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)(UserButton, {}) : null,
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
+			!firstVisit ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("details", {
 				className: "rounded-2xl bg-night-2 px-4 py-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("summary", {
 					className: "min-h-11 font-medium text-paper",
@@ -1504,7 +1518,7 @@ function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn,
 						}) : null]
 					}, legend.id))
 				})]
-			}),
+			}) : null,
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 				type: "button",
 				className: "flex min-h-11 items-center gap-2 self-start text-sm text-stone",
@@ -1524,27 +1538,16 @@ function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn,
 		]
 	});
 }
-function Play({ scene, picks, cam, hideAd, slushie, raccoonUnion, onChoose, onLocked, onCam, onRewind, onAbandon, onHideAd, onShop }) {
+function Play({ scene, picks, cam, firstNight, hideAd, slushie, raccoonUnion, onChoose, onLocked, onCam, onRewind, onAbandon, onHideAd, onShop }) {
 	const beat = SCENES[scene];
 	const previous = scene > 0 ? SCENES[scene - 1]?.choices[picks[scene - 1] ?? -1] : void 0;
 	if (!beat) return null;
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("main", {
 		className: "flex flex-1 flex-col gap-4 px-4 pb-8",
 		children: [
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-				className: "flex gap-1",
-				"aria-hidden": true,
-				children: SCENES.map((item, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { className: index <= scene ? "h-1.5 flex-1 rounded-full bg-amber" : "h-1.5 flex-1 rounded-full bg-night-2" }, item.id))
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 				className: "text-xs font-semibold tracking-widest text-stone uppercase",
-				children: [
-					beat.kicker,
-					" · ",
-					scene + 1,
-					" of ",
-					SCENES.length
-				]
+				children: beat.kicker
 			}),
 			!hideAd && scene === 3 ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("aside", {
 				className: "rounded-2xl border border-stone/40 px-4 py-3",
@@ -1594,16 +1597,19 @@ function Play({ scene, picks, cam, hideAd, slushie, raccoonUnion, onChoose, onLo
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "flex flex-col gap-2",
-				children: beat.choices.map((choice, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChoiceButton, {
-					index,
-					choice,
-					cam,
-					locked: choice.premium === "slushie" && !slushie || choice.premium === "union" && !raccoonUnion,
-					onChoose: () => onChoose(index),
-					onLocked: () => choice.premium && onLocked(choice.premium)
-				}, choice.id))
+				children: beat.choices.map((choice, index) => {
+					if (firstNight && choice.premium) return null;
+					return /* @__PURE__ */ (0, import_jsx_runtime.jsx)(ChoiceButton, {
+						index,
+						choice,
+						cam,
+						locked: choice.premium === "slushie" && !slushie || choice.premium === "union" && !raccoonUnion,
+						onChoose: () => onChoose(index),
+						onLocked: () => choice.premium && onLocked(choice.premium)
+					}, choice.id);
+				})
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+			!firstNight ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 				className: "mt-1 flex flex-wrap gap-2",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
@@ -1637,6 +1643,11 @@ function Play({ scene, picks, cam, hideAd, slushie, raccoonUnion, onChoose, onLo
 						children: "Abandon shift"
 					})
 				]
+			}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
+				type: "button",
+				className: "min-h-11 self-start text-sm text-stone",
+				onClick: onAbandon,
+				children: "Leave the shift"
 			}),
 			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
 				className: "hidden text-sm text-stone sm:block",
@@ -1712,17 +1723,16 @@ function Ending({ fate, pay, frame, showNight, onToggleNight, onAgain, onCodex }
 						className: "mt-3",
 						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RarityPill, { rarity: fate.rarity })
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-3 text-sm leading-relaxed text-ink/70",
-						children: fate.crumbs
-					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "my-4 border-t border-dashed border-ink/30" }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
-						className: "flex flex-col gap-3",
-						children: fate.lines.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
+						className: "flex flex-col gap-4",
+						children: [fate.transcript.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 							className: "text-pretty leading-relaxed",
 							children: line
-						}, `${index}-${line.slice(0, 24)}`))
+						}, `${index}-${line.slice(0, 24)}`)), fate.lines.at(-1) && fate.legendId ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+							className: "text-pretty leading-relaxed",
+							children: fate.lines.at(-1)
+						}) : null]
 					}),
 					pay ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "my-4 border-t border-dashed border-ink/30" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Receipt, { pay })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "mt-4 text-sm text-ink/60",
@@ -1736,7 +1746,7 @@ function Ending({ fate, pay, frame, showNight, onToggleNight, onAgain, onCodex }
 			}),
 			showNight ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", {
 				className: "flex flex-col gap-3 rounded-2xl bg-night-2 px-4 py-4",
-				children: fate.transcript.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+				children: fate.lines.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-pretty text-sm leading-relaxed text-paper",
 					children: line
 				}, `${index}-${line.slice(0, 24)}`))
