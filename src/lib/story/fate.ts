@@ -3,10 +3,13 @@ import {
   BRIDGE_SNAP_ALLY,
   DAILY_BLURB,
   DAWN_HEAD,
+  DAWN_TAIL,
   GUEST_BIT,
+  GUEST_NAME,
   LEGENDS,
   OPEN_BIT,
   SCENES,
+  SNAP_NAME,
   type Legend,
 } from "./content.ts";
 
@@ -35,6 +38,7 @@ export type Fate = {
   crumbs: string;
   rarity: Rarity;
   lines: string[];
+  story: string;
   transcript: string[];
   guestId: string;
   legendId: string | null;
@@ -110,9 +114,23 @@ export function composeFate(indices: number[]): Fate {
   ];
   if (legend) lines.push(legend.coda);
 
+  const story = [
+    picks[0]?.resolve,
+    picks[1]?.resolve,
+    BRIDGE_GUEST_OFFER[guest]?.[offer],
+    picks[2]?.resolve,
+    picks[3]?.resolve,
+    BRIDGE_SNAP_ALLY[snap]?.[ally],
+    picks[4]?.resolve,
+    picks[5]?.resolve,
+    legend?.coda,
+  ]
+    .filter((line): line is string => Boolean(line))
+    .join(" ");
+
   const title = legend
     ? legend.title
-    : `${DAWN_HEAD[dawn] ?? "Filed"} ${OPEN_BIT[open] ?? ""}, after ${GUEST_BIT[guest] ?? "a customer"}`;
+    : `${GUEST_NAME[guest] ?? "A customer"}, the ${SNAP_NAME[snap] ?? "trouble"}, and ${DAWN_TAIL[dawn] ?? "a filing"}`;
 
   return {
     key: canon ? `c${canonId}` : `x${indices.join("")}`,
@@ -122,6 +140,7 @@ export function composeFate(indices: number[]): Fate {
     crumbs: picks.map((pick) => pick.tag).join(" · "),
     rarity: rarityFor(ids, Boolean(legend)),
     lines,
+    story,
     transcript: picks.map((pick) => pick.resolve),
     guestId: guest,
     legendId: legend?.id ?? null,

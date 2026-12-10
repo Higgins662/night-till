@@ -335,6 +335,72 @@ export const SCENES: Scene[] = [
   },
 ];
 
+export function introFor(scene: number, picks: number[]): string {
+  const fallback = SCENES[scene]?.intro ?? "";
+  if (scene === 0) return fallback;
+  const open = SCENES[0]?.choices[picks[0]]?.id;
+  const guest = SCENES[1]?.choices[picks[1]]?.id;
+  const offer = SCENES[2]?.choices[picks[2]]?.id;
+  const snap = SCENES[3]?.choices[picks[3]]?.id;
+  const ally = SCENES[4]?.choices[picks[4]]?.id;
+
+  if (scene === 1) {
+    return (
+      {
+        neon: "The neon is pink and the whole lot can see you. Someone is already walking over.",
+        dark: "The sign is still dark. Whoever comes has to want you specifically.",
+        mop: "The door is propped with the mop. The lot has an invitation.",
+        candle: "The candle is still burning on the roller. Someone has noticed.",
+        early: "You are twelve minutes early, and the lot knows it. Someone is coming.",
+      }[open ?? ""] ?? fallback
+    );
+  }
+  if (scene === 2) {
+    return (
+      {
+        kid: "The kid is at the counter, cape and all, waiting to see what kind of adult you are. What do you put in front of them?",
+        ex: "Your ex is at the counter. The raccoon is also at the counter. What do you put down?",
+        nurse: "The nurse has nine minutes and both hands on the counter. What do you give her?",
+        bees: "The bees are at the counter, humming your permit number. What do you offer?",
+        machine: "Nobody came in. The slushie machine said your name. What do you do with that?",
+      }[guest ?? ""] ?? fallback
+    );
+  }
+  if (scene === 3) {
+    return (
+      {
+        dog: "The hot dog is on the counter. The kiosk has been patient for years. Tonight it picks one thing to stop doing.",
+        rumor: "The rumor is lidded and warm. The kiosk picks this moment to break something.",
+        gummy: "The gummy is glowing on a napkin. The kiosk decides it has been patient long enough.",
+        tag: "Your name is no longer on you. The kiosk picks one thing to stop doing.",
+        listen: "You sold nothing. The silence is expensive. The kiosk picks something to break anyway.",
+        slush: "The sky slushie is on the counter and the ceiling is leaning in. Something else gives up.",
+      }[offer ?? ""] ?? fallback
+    );
+  }
+  if (scene === 4) {
+    return (
+      {
+        freezer: "The freezer will not shut. Cold is on your shoes. You get one call.",
+        lottery: "The ticket says LATER and it is still warm. You get one call about it.",
+        tuesday: "Tuesday is pooling on the counter. You get one call.",
+        patience: "Your patience left its keys and walked out. You get one call.",
+      }[snap ?? ""] ?? fallback
+    );
+  }
+  if (scene === 5) {
+    return (
+      {
+        corp: "Corporate is on the line and already has a script. The lot is going the color of a receipt. How do you file the night?",
+        mom: "Your mom is on the way with Tupperware. The lot is going the color of a receipt. How do you file the night?",
+        ice: "The ice machine named its price. Dawn is on the lot. How do you file the night?",
+        none: "You called no one. The night picked its own side. Dawn is on the lot. How do you file it?",
+      }[ally ?? ""] ?? fallback
+    );
+  }
+  return fallback;
+}
+
 export const BRIDGE_GUEST_OFFER: Record<string, Record<string, string>> = {
   kid: {
     dog: "The kid studies the hot dog like it might be the prophecy's footnote.",
@@ -480,6 +546,30 @@ export const LEGENDS: Legend[] = [
     coda: "The kid pins LATER to the cape and takes the keys and the hot dog. You are not sure which of you was the prophecy. The ticket stays warm in their fist. It will be warm for years.",
   },
 ];
+
+export const GUEST_NAME: Record<string, string> = {
+  kid: "The receipt-cape kid",
+  ex: "Your ex and the raccoon",
+  nurse: "The nurse with nine minutes",
+  bees: "The inspector made of bees",
+  machine: "The machine that said your name",
+};
+
+export const SNAP_NAME: Record<string, string> = {
+  freezer: "open freezer",
+  lottery: "LATER ticket",
+  tuesday: "leaking Tuesday",
+  patience: "quit patience",
+};
+
+export const DAWN_TAIL: Record<string, string> = {
+  walk: "you locked up and walked",
+  stay: "you stayed for the next shift",
+  burn: "you burned the receipt tape",
+  keys: "you handed over the keys",
+  soda: "you signed it in orange soda",
+  union: "you unionized the raccoons",
+};
 
 export const DAWN_HEAD: Record<string, string> = {
   walk: "Walked off",

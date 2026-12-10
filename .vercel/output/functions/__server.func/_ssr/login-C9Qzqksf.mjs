@@ -1,7 +1,7 @@
 import { x as require_jsx_runtime, y as Link } from "../_libs/@tanstack/react-router+[...].mjs";
-import { n as GROK_PROVIDERS } from "./router-DTNeoX1L.mjs";
-import { n as signIn } from "./client-uzDZD_NM.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/login-D7w6dfaz.js
+import { n as GROK_PROVIDERS } from "./router-CpSnn_1s.mjs";
+import { n as signIn } from "./client-CvzwZZFF.mjs";
+//#region node_modules/.nitro/vite/services/ssr/assets/login-C9Qzqksf.js
 var import_jsx_runtime = require_jsx_runtime();
 function Login() {
 	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("main", {

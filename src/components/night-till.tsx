@@ -10,7 +10,7 @@ import {
   Volume2,
   VolumeX,
 } from "lucide-react";
-import { LEGENDS, SCENES, type Choice, type Premium } from "@/lib/story/content";
+import { LEGENDS, SCENES, introFor, type Choice, type Premium } from "@/lib/story/content";
 import {
   CANON_TOTAL,
   composeFate,
@@ -239,10 +239,8 @@ function Game() {
         >
           Night Till
         </button>
-        {screen === "play" ? (
-          <p className="text-sm text-stone">
-            {scene + 1} of {SCENES.length}
-          </p>
+        {screen === "play" || save.nights === 0 ? (
+          <p className="text-sm text-stone">{screen === "play" ? `${scene + 1} of ${SCENES.length}` : ""}</p>
         ) : (
           <div className="flex items-center gap-2">
             <IconButton label="Codex" onClick={() => open("codex")}>
@@ -572,29 +570,31 @@ function Title({
       <p className="neon-open font-display text-5xl">OPEN</p>
       <div className="flex flex-col gap-3">
         <h1 className="font-display text-4xl text-balance text-paper">
-          Ten thousand ways the night shift ends.
+          One night. Six choices. Dawn files the rest.
         </h1>
         <p className="text-pretty text-lg leading-relaxed text-stone">
-          You run Bite-Size, the last snack kiosk before the highway forgets its own name. Six
-          choices. Dawn files the rest.
+          You run Bite-Size, the last snack kiosk before the highway. Someone will come to the
+          counter. Something will break. You decide how the night gets filed.
         </p>
       </div>
 
-      <section className="ticket px-6 py-5 shadow-2xl">
-        <p className="text-xs font-semibold tracking-widest text-ink/60 uppercase">Tonight</p>
-        <p className="mt-2 text-pretty leading-relaxed">{dailyBlurb()}</p>
-        {!firstVisit && !claimed ? (
-          <button
-            type="button"
-            className="mt-4 min-h-12 w-full rounded-full bg-ink px-4 font-semibold text-paper"
-            onClick={onClaim}
-          >
-            Warm the till · +{COSTS.daily} crumbs
-          </button>
-        ) : claimed ? (
-          <p className="mt-3 text-sm text-ink/70">The till is already warm today.</p>
-        ) : null}
-      </section>
+      {!firstVisit ? (
+        <section className="ticket px-6 py-5 shadow-2xl">
+          <p className="text-xs font-semibold tracking-widest text-ink/60 uppercase">Tonight</p>
+          <p className="mt-2 text-pretty leading-relaxed">{dailyBlurb()}</p>
+          {!claimed ? (
+            <button
+              type="button"
+              className="mt-4 min-h-12 w-full rounded-full bg-ink px-4 font-semibold text-paper"
+              onClick={onClaim}
+            >
+              Warm the till · +{COSTS.daily} crumbs
+            </button>
+          ) : (
+            <p className="mt-3 text-sm text-ink/70">The till is already warm today.</p>
+          )}
+        </section>
+      ) : null}
 
       <button
         type="button"
@@ -740,7 +740,7 @@ function Play({
         <div className="my-3 border-t border-dashed border-ink/30" />
         {previous ? <p className="text-pretty leading-relaxed">{previous.resolve}</p> : null}
         {previous ? <div className="my-4 border-t border-dashed border-ink/30" /> : null}
-        <h1 className="font-display text-3xl text-balance">{beat.intro}</h1>
+        <h1 className="font-display text-3xl text-balance">{introFor(scene, picks)}</h1>
       </article>
 
       <div className="flex flex-col gap-2">
@@ -874,20 +874,8 @@ function Ending({
           {fate.canon ? `Canon fate ${fate.number}` : `Contraband fate ${fate.number}`}
         </p>
         <h1 className="mt-2 font-display text-3xl text-balance">{fate.title}</h1>
-        <p className="mt-3">
-          <RarityPill rarity={fate.rarity} />
-        </p>
         <div className="my-4 border-t border-dashed border-ink/30" />
-        <div className="flex flex-col gap-4">
-          {fate.transcript.map((line, index) => (
-            <p key={`${index}-${line.slice(0, 24)}`} className="text-pretty leading-relaxed">
-              {line}
-            </p>
-          ))}
-          {fate.lines.at(-1) && fate.legendId ? (
-            <p className="text-pretty leading-relaxed">{fate.lines.at(-1)}</p>
-          ) : null}
-        </div>
+        <p className="text-pretty leading-relaxed">{fate.story}</p>
         {pay ? (
           <>
             <div className="my-4 border-t border-dashed border-ink/30" />
@@ -917,32 +905,6 @@ function Ending({
         onClick={onAgain}
       >
         Work another night
-      </button>
-      <div className="grid grid-cols-2 gap-3">
-        <button
-          type="button"
-          className="flex min-h-12 items-center justify-center gap-2 rounded-full bg-night-2 px-3 text-paper"
-          onClick={() => {
-            const text = `Night Till ${fate.number}\n${fate.title}\n${fate.crumbs}\n${RARITY_LABEL[fate.rarity]}`;
-            void navigator.clipboard.writeText(text).then(
-              () => setCopied(true),
-              () => setCopied(false),
-            );
-          }}
-        >
-          <Copy className="size-4" aria-hidden />
-          {copied ? "Copied" : "Copy filing"}
-        </button>
-        <button
-          type="button"
-          className="min-h-12 rounded-full bg-night-2 px-3 text-paper"
-          onClick={onToggleNight}
-        >
-          {showNight ? "Hide the night" : "Read it back"}
-        </button>
-      </div>
-      <button type="button" className="min-h-11 text-sm text-stone" onClick={onCodex}>
-        Open the codex
       </button>
     </main>
   );

@@ -1,10 +1,10 @@
 import { o as __toESM } from "../_runtime.mjs";
 import { q as require_react, x as require_jsx_runtime } from "../_libs/@tanstack/react-router+[...].mjs";
-import { a as Lock, c as Cookie, i as RotateCcw, l as BookOpen, n as Volume2, o as Eye, s as Copy, t as VolumeX, u as ArrowLeft } from "../_libs/lucide-react.mjs";
-import { n as GROK_PROVIDERS, r as hasGateSessionMarker } from "./router-DTNeoX1L.mjs";
-import { n as signIn, r as signOut, t as authClient } from "./client-uzDZD_NM.mjs";
+import { a as Lock, c as BookOpen, i as RotateCcw, l as ArrowLeft, n as Volume2, o as Eye, s as Cookie, t as VolumeX } from "../_libs/lucide-react.mjs";
+import { n as GROK_PROVIDERS, r as hasGateSessionMarker } from "./router-CpSnn_1s.mjs";
+import { n as signIn, r as signOut, t as authClient } from "./client-CvzwZZFF.mjs";
 import { n as persist, r as create, t as createJSONStorage } from "../_libs/zustand.mjs";
-//#region node_modules/.nitro/vite/services/ssr/assets/routes-B7ENymSX.js
+//#region node_modules/.nitro/vite/services/ssr/assets/routes-eC7K9-Mf.js
 var import_react = /* @__PURE__ */ __toESM(require_react());
 var import_jsx_runtime = require_jsx_runtime();
 var SCENES = [
@@ -293,6 +293,50 @@ var SCENES = [
 		]
 	}
 ];
+function introFor(scene, picks) {
+	const fallback = SCENES[scene]?.intro ?? "";
+	if (scene === 0) return fallback;
+	const open = SCENES[0]?.choices[picks[0]]?.id;
+	const guest = SCENES[1]?.choices[picks[1]]?.id;
+	const offer = SCENES[2]?.choices[picks[2]]?.id;
+	const snap = SCENES[3]?.choices[picks[3]]?.id;
+	const ally = SCENES[4]?.choices[picks[4]]?.id;
+	if (scene === 1) return {
+		neon: "The neon is pink and the whole lot can see you. Someone is already walking over.",
+		dark: "The sign is still dark. Whoever comes has to want you specifically.",
+		mop: "The door is propped with the mop. The lot has an invitation.",
+		candle: "The candle is still burning on the roller. Someone has noticed.",
+		early: "You are twelve minutes early, and the lot knows it. Someone is coming."
+	}[open ?? ""] ?? fallback;
+	if (scene === 2) return {
+		kid: "The kid is at the counter, cape and all, waiting to see what kind of adult you are. What do you put in front of them?",
+		ex: "Your ex is at the counter. The raccoon is also at the counter. What do you put down?",
+		nurse: "The nurse has nine minutes and both hands on the counter. What do you give her?",
+		bees: "The bees are at the counter, humming your permit number. What do you offer?",
+		machine: "Nobody came in. The slushie machine said your name. What do you do with that?"
+	}[guest ?? ""] ?? fallback;
+	if (scene === 3) return {
+		dog: "The hot dog is on the counter. The kiosk has been patient for years. Tonight it picks one thing to stop doing.",
+		rumor: "The rumor is lidded and warm. The kiosk picks this moment to break something.",
+		gummy: "The gummy is glowing on a napkin. The kiosk decides it has been patient long enough.",
+		tag: "Your name is no longer on you. The kiosk picks one thing to stop doing.",
+		listen: "You sold nothing. The silence is expensive. The kiosk picks something to break anyway.",
+		slush: "The sky slushie is on the counter and the ceiling is leaning in. Something else gives up."
+	}[offer ?? ""] ?? fallback;
+	if (scene === 4) return {
+		freezer: "The freezer will not shut. Cold is on your shoes. You get one call.",
+		lottery: "The ticket says LATER and it is still warm. You get one call about it.",
+		tuesday: "Tuesday is pooling on the counter. You get one call.",
+		patience: "Your patience left its keys and walked out. You get one call."
+	}[snap ?? ""] ?? fallback;
+	if (scene === 5) return {
+		corp: "Corporate is on the line and already has a script. The lot is going the color of a receipt. How do you file the night?",
+		mom: "Your mom is on the way with Tupperware. The lot is going the color of a receipt. How do you file the night?",
+		ice: "The ice machine named its price. Dawn is on the lot. How do you file the night?",
+		none: "You called no one. The night picked its own side. Dawn is on the lot. How do you file it?"
+	}[ally ?? ""] ?? fallback;
+	return fallback;
+}
 var BRIDGE_GUEST_OFFER = {
 	kid: {
 		dog: "The kid studies the hot dog like it might be the prophecy's footnote.",
@@ -483,27 +527,26 @@ var LEGENDS = [
 		coda: "The kid pins LATER to the cape and takes the keys and the hot dog. You are not sure which of you was the prophecy. The ticket stays warm in their fist. It will be warm for years."
 	}
 ];
-var DAWN_HEAD = {
-	walk: "Walked off",
-	stay: "Stayed on the clock",
-	burn: "Burned the tape",
-	keys: "Handed off the keys",
-	soda: "Signed in orange",
-	union: "Incorporated the raccoons"
+var GUEST_NAME = {
+	kid: "The receipt-cape kid",
+	ex: "Your ex and the raccoon",
+	nurse: "The nurse with nine minutes",
+	bees: "The inspector made of bees",
+	machine: "The machine that said your name"
 };
-var OPEN_BIT = {
-	neon: "under the neon",
-	dark: "with the sign left dark",
-	mop: "with the door unlatched",
-	candle: "by birthday candle",
-	early: "twelve minutes early"
+var SNAP_NAME = {
+	freezer: "open freezer",
+	lottery: "LATER ticket",
+	tuesday: "leaking Tuesday",
+	patience: "quit patience"
 };
-var GUEST_BIT = {
-	kid: "a receipt-cape prophecy",
-	ex: "a raccoon and an ex",
-	nurse: "an unblinking nurse",
-	bees: "a suit full of bees",
-	machine: "a machine that knew your name"
+var DAWN_TAIL = {
+	walk: "you locked up and walked",
+	stay: "you stayed for the next shift",
+	burn: "you burned the receipt tape",
+	keys: "you handed over the keys",
+	soda: "you signed it in orange soda",
+	union: "you unionized the raccoons"
 };
 var DAILY_BLURB = {
 	kid: "Tonight the receipt cape is in a good mood. A prophecy night pays a little extra.",
@@ -582,7 +625,7 @@ function composeFate(indices) {
 	const offer = ids[2] ?? "";
 	const snap = ids[3] ?? "";
 	const ally = ids[4] ?? "";
-	const open = ids[0] ?? "";
+	ids[0];
 	const dawn = ids[5] ?? "";
 	const lines = [
 		picks[0]?.line ?? "",
@@ -595,7 +638,18 @@ function composeFate(indices) {
 		picks[5]?.line ?? ""
 	];
 	if (legend) lines.push(legend.coda);
-	const title = legend ? legend.title : `${DAWN_HEAD[dawn] ?? "Filed"} ${OPEN_BIT[open] ?? ""}, after ${GUEST_BIT[guest] ?? "a customer"}`;
+	const story = [
+		picks[0]?.resolve,
+		picks[1]?.resolve,
+		BRIDGE_GUEST_OFFER[guest]?.[offer],
+		picks[2]?.resolve,
+		picks[3]?.resolve,
+		BRIDGE_SNAP_ALLY[snap]?.[ally],
+		picks[4]?.resolve,
+		picks[5]?.resolve,
+		legend?.coda
+	].filter((line) => Boolean(line)).join(" ");
+	const title = legend ? legend.title : `${GUEST_NAME[guest] ?? "A customer"}, the ${SNAP_NAME[snap] ?? "trouble"}, and ${DAWN_TAIL[dawn] ?? "a filing"}`;
 	return {
 		key: canon ? `c${canonId}` : `x${indices.join("")}`,
 		canon,
@@ -604,6 +658,7 @@ function composeFate(indices) {
 		crumbs: picks.map((pick) => pick.tag).join(" · "),
 		rarity: rarityFor(ids, Boolean(legend)),
 		lines,
+		story,
 		transcript: picks.map((pick) => pick.resolve),
 		guestId: guest,
 		legendId: legend?.id ?? null
@@ -1118,13 +1173,9 @@ function Game() {
 						}
 					},
 					children: "Night Till"
-				}), screen === "play" ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("p", {
+				}), screen === "play" || save.nights === 0 ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-sm text-stone",
-					children: [
-						scene + 1,
-						" of ",
-						SCENES.length
-					]
+					children: screen === "play" ? `${scene + 1} of ${SCENES.length}` : ""
 				}) : /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
 					className: "flex items-center gap-2",
 					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(IconButton, {
@@ -1423,13 +1474,13 @@ function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn,
 				className: "flex flex-col gap-3",
 				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 					className: "font-display text-4xl text-balance text-paper",
-					children: "Ten thousand ways the night shift ends."
+					children: "One night. Six choices. Dawn files the rest."
 				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 					className: "text-pretty text-lg leading-relaxed text-stone",
-					children: "You run Bite-Size, the last snack kiosk before the highway forgets its own name. Six choices. Dawn files the rest."
+					children: "You run Bite-Size, the last snack kiosk before the highway. Someone will come to the counter. Something will break. You decide how the night gets filed."
 				})]
 			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
+			!firstVisit ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("section", {
 				className: "ticket px-6 py-5 shadow-2xl",
 				children: [
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
@@ -1440,7 +1491,7 @@ function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn,
 						className: "mt-2 text-pretty leading-relaxed",
 						children: dailyBlurb()
 					}),
-					!firstVisit && !claimed ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
+					!claimed ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
 						type: "button",
 						className: "mt-4 min-h-12 w-full rounded-full bg-ink px-4 font-semibold text-paper",
 						onClick: onClaim,
@@ -1449,12 +1500,12 @@ function Title({ canon, legends, claimed, sound, notes, freeNightUsed, signedIn,
 							COSTS.daily,
 							" crumbs"
 						]
-					}) : claimed ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+					}) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "mt-3 text-sm text-ink/70",
 						children: "The till is already warm today."
-					}) : null
+					})
 				]
-			}),
+			}) : null,
 			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
 				type: "button",
 				className: "min-h-14 rounded-full bg-amber px-5 text-lg font-semibold text-ink",
@@ -1591,7 +1642,7 @@ function Play({ scene, picks, cam, firstNight, hideAd, slushie, raccoonUnion, on
 					previous ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "my-4 border-t border-dashed border-ink/30" }) : null,
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("h1", {
 						className: "font-display text-3xl text-balance",
-						children: beat.intro
+						children: introFor(scene, picks)
 					})
 				]
 			}),
@@ -1719,20 +1770,10 @@ function Ending({ fate, pay, frame, showNight, onToggleNight, onAgain, onCodex }
 						className: "mt-2 font-display text-3xl text-balance",
 						children: fate.title
 					}),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-						className: "mt-3",
-						children: /* @__PURE__ */ (0, import_jsx_runtime.jsx)(RarityPill, { rarity: fate.rarity })
-					}),
 					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "my-4 border-t border-dashed border-ink/30" }),
-					/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-						className: "flex flex-col gap-4",
-						children: [fate.transcript.map((line, index) => /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-pretty leading-relaxed",
-							children: line
-						}, `${index}-${line.slice(0, 24)}`)), fate.lines.at(-1) && fate.legendId ? /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
-							className: "text-pretty leading-relaxed",
-							children: fate.lines.at(-1)
-						}) : null]
+					/* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
+						className: "text-pretty leading-relaxed",
+						children: fate.story
 					}),
 					pay ? /* @__PURE__ */ (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("div", { className: "my-4 border-t border-dashed border-ink/30" }), /* @__PURE__ */ (0, import_jsx_runtime.jsx)(Receipt, { pay })] }) : /* @__PURE__ */ (0, import_jsx_runtime.jsx)("p", {
 						className: "mt-4 text-sm text-ink/60",
@@ -1756,32 +1797,6 @@ function Ending({ fate, pay, frame, showNight, onToggleNight, onAgain, onCodex }
 				className: "min-h-12 rounded-full bg-amber text-lg font-semibold text-ink",
 				onClick: onAgain,
 				children: "Work another night"
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("div", {
-				className: "grid grid-cols-2 gap-3",
-				children: [/* @__PURE__ */ (0, import_jsx_runtime.jsxs)("button", {
-					type: "button",
-					className: "flex min-h-12 items-center justify-center gap-2 rounded-full bg-night-2 px-3 text-paper",
-					onClick: () => {
-						const text = `Night Till ${fate.number}\n${fate.title}\n${fate.crumbs}\n${RARITY_LABEL[fate.rarity]}`;
-						navigator.clipboard.writeText(text).then(() => setCopied(true), () => setCopied(false));
-					},
-					children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)(Copy, {
-						className: "size-4",
-						"aria-hidden": true
-					}), copied ? "Copied" : "Copy filing"]
-				}), /* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-					type: "button",
-					className: "min-h-12 rounded-full bg-night-2 px-3 text-paper",
-					onClick: onToggleNight,
-					children: showNight ? "Hide the night" : "Read it back"
-				})]
-			}),
-			/* @__PURE__ */ (0, import_jsx_runtime.jsx)("button", {
-				type: "button",
-				className: "min-h-11 text-sm text-stone",
-				onClick: onCodex,
-				children: "Open the codex"
 			})
 		]
 	});
@@ -1802,12 +1817,6 @@ function Receipt({ pay }) {
 			className: "mt-2 flex justify-between gap-4 border-t border-dashed border-ink/30 pt-2 font-semibold tabular-nums",
 			children: [/* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", { children: "Till" }), /* @__PURE__ */ (0, import_jsx_runtime.jsxs)("span", { children: ["+", pay.total] })]
 		})]
-	});
-}
-function RarityPill({ rarity }) {
-	return /* @__PURE__ */ (0, import_jsx_runtime.jsx)("span", {
-		className: `inline-flex rounded-full px-3 py-1 text-sm font-semibold ${rarity === "legendary" ? "bg-cherry text-paper" : rarity === "rare" ? "bg-amber text-ink" : "bg-ink/10 text-ink"}`,
-		children: RARITY_LABEL[rarity]
 	});
 }
 function Codex({ found, notes, onBack, onOpen }) {
