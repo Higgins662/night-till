@@ -229,24 +229,33 @@ function Game() {
         >
           Night Till
         </button>
-        {screen === "play" || save.nights === 0 ? (
-          <p className="text-sm text-stone">{screen === "play" ? `${scene + 1} of ${SCENES.length}` : ""}</p>
-        ) : (
-          <div className="flex items-center gap-2">
+        <div className="flex items-center gap-2">
+          {screen === "play" ? (
+            <p className="text-sm text-stone">
+              {scene + 1} of {SCENES.length}
+            </p>
+          ) : save.nights > 0 ? (
             <IconButton label="Codex" onClick={() => open("codex")}>
               <BookOpen className="size-5" aria-hidden />
             </IconButton>
+          ) : null}
+          {screen === "play" || save.nights === 0 ? (
+            <p className="flex min-h-11 items-center gap-1.5 rounded-full bg-night-2 px-3 text-amber" aria-label={`${save.crumbs} crumbs`}>
+              <Cookie className="size-4" aria-hidden />
+              <span className="tabular-nums font-semibold">{save.crumbs}</span>
+            </p>
+          ) : (
             <button
               type="button"
               className="flex min-h-11 items-center gap-1.5 rounded-full bg-night-2 px-3 text-amber"
               onClick={() => open("shop")}
+              aria-label={`${save.crumbs} crumbs, open the till`}
             >
               <Cookie className="size-4" aria-hidden />
               <span className="tabular-nums font-semibold">{save.crumbs}</span>
-              <span className="sr-only">crumbs, open the till</span>
             </button>
-          </div>
-        )}
+          )}
+        </div>
       </header>
 
       {banner ? (
